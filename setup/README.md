@@ -1,14 +1,15 @@
 # Project Template
 
-Reusable Flutter project template with four top-level folders, an agent commit-progression
-skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
+Reusable Flutter project template with `Source-Code/`, `apk/`, `assets/`, `setup/` and `agents/`,
+a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 
 ## Folder contract
 
 | Folder | Purpose |
 |---|---|
 | `assets/` | Screenshots in `assets/screenshots/` for README, changelog and store listings. |
-| `setup/` | Template scaffolding: `.agents/` (commit agent), `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
+| `agents/` | Commit-progression changelog skill (single copy). |
+| `setup/` | Template scaffolding: `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
 | `apk/` | Release APKs copied here after `flutter build apk --release`. Generated, never hand-edited. |
 | `Source-Code/` | The Flutter application. All `flutter` commands run from inside this folder. |
 
@@ -22,7 +23,7 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 
 ## The commit agent
 
-`setup/.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
+`agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
 `scripts/update_changelog.py`. Workflow per commit:
 
 1. You stage files and the agent asks for a commit message.
@@ -31,14 +32,13 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
    to `CHANGELOG.md` and committed separately as `docs(changelog): record progression for <hash>`.
 4. Both commits are pushed to `origin`.
 
-There is exactly **one** copy of the agent and keylogger, both inside `setup/`. Do not copy
-them to the repository root. OpenCode only auto-discovers `.agents/` at the root, so wire the
-nested skill up with a single `opencode.json` at the project root:
+There is exactly **one** copy of the agent (`agents/`) and the keylogger (`setup/keylogger/`).
+Do not duplicate either one. The root `opencode.json` wires the skill and instructions up:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["./setup/.agents/skills"],
+  "skills": ["./agents/skills"],
   "instructions": ["setup/AGENTS.md"],
   "commands": {
     "commit": {
@@ -55,7 +55,7 @@ nested skill up with a single `opencode.json` at the project root:
 Helper script (run from the repository root):
 
 ```powershell
-python setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
+python agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
   --changelog CHANGELOG.md --from-git `
   --keylog-dir setup/keylogger/Windows/logs `
   --summary "<3-4 line summary>" `
