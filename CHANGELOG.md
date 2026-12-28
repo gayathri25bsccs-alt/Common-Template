@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6d85542] - 2026-12-28 10:45:02 IST
+
+- **Progression**: `a1d9dba` --> `6d85542`
+- **Old Commit Hash**: `a1d9dba`
+- **New Commit Hash**: `6d85542`
+- **Timestamp (IST)**: `2026-12-28 10:45:02 IST`
+- **Commit Message**: `feat(shopsense): add Flutter app and release structure`
+
+### Progression Summary
+Added the complete offline-first ShopSense Flutter app in Source-Code/ with Material 3 light/dark/high-contrast themes, four bottom tabs, store layout editor, TTS cues, proximity beeps and 21 passing tests.
+Built the release APK from this source (com.example.shopsense, label ShopSense, version 1.0.0) and copied the 48.9 MB binary to apk/shopsense.apk.
+Moved setup/.agents to top-level agents/ and updated opencode.json, setup/AGENTS.md, setup/COMMIT_COMMAND.md, setup/README.md, PROMPT.md and the keylogger README to point at agents/skills/.
+Kept the root structure (agents/, Source-Code/, apk/, assets/, setup/, .gitignore) alongside the template docs, with no secrets or android/local.properties staged.
+
+### Keylogger Report
+No keylogger keystrokes were recorded for this session: check.ps1 reports BUILT no, RUNNING no, LOGGING no because klog.exe is missing.
+The newest log, setup/keylogger/Windows/logs/2026-12-23__19-17-48.log (4.4 KB), is stale and predates the Flutter work by five days.
+It records earlier ShopSense web activity in Chrome, Edge, Notepad and VS Code around AppContext.js and index.js, with no mention of Source-Code/, apk/shopsense.apk or agents/.
+No session keystrokes were invented for this report.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
